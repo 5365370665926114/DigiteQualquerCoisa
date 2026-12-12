@@ -1,0 +1,10 @@
+[package]
+name = "typeanything/typeanything"
+version = "0.1.0"
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+
+# Intentionally empty: the Roblox runtime code has no third-party dependencies yet.
+# Candidates (ProfileStore, Fusion, Promise) are documented in THIRD_PARTY_NOTICES.md and must be
+# added by exact version after license/security review.
+[dependencies]

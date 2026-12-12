@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+:root {
+  --ta-yellow: #ffd43b;
+  --ta-blue: #38a8ff;
+  --ta-purple: #9565f5;
+  --ta-green: #36cf83;
+  --ta-red: #ff5869;
+  --ta-navy: #142036;
+  --ta-soft: #f5f7fc;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--ta-navy);
+  overscroll-behavior: none;
+}
+
+.ta-logo-text {
+  background: linear-gradient(90deg, #ffd43b, #ff8fc7, #9565f5, #38a8ff, #36cf83, #ffd43b);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ta-gradient 8s linear infinite;
+  filter: drop-shadow(0 4px 0 rgba(10, 16, 34, 0.55));
+}
+.ta-logo {
+  animation: ta-float 4s ease-in-out infinite;
+}
+.ta-pop {
+  animation: ta-pop 0.25s ease-out both;
+}
+.ta-slide {
+  animation: ta-slide 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.ta-banner {
+  animation: ta-banner 4.2s ease both;
+}
+.ta-spin {
+  animation: ta-rot 0.8s linear infinite;
+}
+.ta-cta {
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.ta-cta:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.01);
+  filter: brightness(1.06);
+}
+.ta-cta:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+@keyframes ta-gradient {
+  to {
+    background-position: 300% 0;
+  }
+}
+@keyframes ta-float {
+  50% {
+    transform: translateY(-6px) rotate(-0.6deg);
+  }
+}
+@keyframes ta-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(6px);
+  }
+}
+@keyframes ta-slide {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+@keyframes ta-banner {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  12%,
+  80% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+@keyframes ta-rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ta-logo,
+  .ta-logo-text {
+    animation: none;
+  }
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--ta-blue);
+  outline-offset: 2px;
+}
